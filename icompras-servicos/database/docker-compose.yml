@@ -1,0 +1,18 @@
+version: '3.9'
+
+# Serviços principais da aplicação
+services:
+  postgres: # Banco de Dados
+    image: postgres:17.4 # Versão do Postgres
+    container_name: db_i_compras # Nome do Container
+    restart: always # Reinicia o banco de dados toda vez que subir
+    environment: # Variáveis de ambiente do Postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      # POSTGRES_DB: Sobe banco de dados único
+      # Sobe múltiplos Banco de dados
+      POSTGRES_MULTIPLE_DATABASES: icomprasprodutos, icomprasclientes, icompraspedidos
+    ports: # Define em qual porta o banco será acessado na máquina local
+      - "5555:5432" # Primeiro porta local, Segundo porta que o postgres roda no conteiner, padrão: 5432
+    volumes: # Espelha arquivos locais em um container
+      - ./data:/var/lib/postgresql/data
